@@ -1,0 +1,1075 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contém Amor | Cestas e presentes em Salvador</title>
+  <meta name="description" content="Cestas de café da manhã, tábuas de frios e presentes com carinho em Salvador. Conheça a Contém Amor.">
+  <meta name="theme-color" content="#fff8f3">
+  <link rel="preconnect" href="https://merchant-assets.pede.ai">
+  <style>
+    :root {
+      --paper:#fbf8f1;
+      --ink:#252525;
+      --accent:#7b5742;
+      --accent2:#d6a06a;
+      --soft:#eee6da;
+      --display:Georgia,serif;
+      --body:Arial,sans-serif;
+      --radius:22px;
+    }
+
+    * {
+      box-sizing:border-box;
+    }
+
+    html {
+      scroll-behavior:smooth;
+    }
+
+    body {
+      margin:0;
+      background:var(--paper);
+      color:var(--ink);
+      font-family:var(--body);
+      font-size:16px;
+      line-height:1.6;
+    }
+
+    a {
+      color:inherit;
+    }
+
+    img {
+      display:block;
+      max-width:100%;
+    }
+
+    .wrap {
+      width:min(1160px,calc(100% - 44px));
+      margin-inline:auto;
+    }
+
+    .skip {
+      position:absolute;
+      left:-9999px;
+      top:auto;
+      background:#fff;
+      color:#111;
+      padding:10px;
+      z-index:999;
+    }
+
+    .skip:focus {
+      left:12px;
+      top:12px;
+    }
+
+    .topline {
+      padding:9px 20px;
+      text-align:center;
+      font-size:11px;
+      letter-spacing:.13em;
+      text-transform:uppercase;
+      background:var(--ink);
+      color:var(--paper);
+    }
+
+    header {
+      position:sticky;
+      top:0;
+      z-index:20;
+      background:color-mix(in srgb,var(--paper) 92%,transparent);
+      backdrop-filter:blur(14px);
+      border-bottom:1px solid color-mix(in srgb,var(--ink) 12%,transparent);
+    }
+
+    .nav {
+      min-height:82px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:24px;
+    }
+
+    .wordmark {
+      display:flex;
+      flex-direction:column;
+      text-decoration:none;
+      line-height:1.05;
+    }
+
+    .wordmark strong {
+      font-family:var(--display);
+      font-size:27px;
+      letter-spacing:-.04em;
+    }
+
+    .wordmark small {
+      font-size:9px;
+      letter-spacing:.2em;
+      text-transform:uppercase;
+      margin-top:6px;
+    }
+
+    .navlinks {
+      display:flex;
+      align-items:center;
+      gap:27px;
+    }
+
+    .navlinks a {
+      text-decoration:none;
+      font-size:13px;
+      letter-spacing:.03em;
+    }
+
+    .navlinks a:hover {
+      text-decoration:underline;
+      text-underline-offset:5px;
+    }
+
+    .nav-cta,.button {
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      min-height:48px;
+      padding:0 23px;
+      border-radius:999px;
+      text-decoration:none;
+      font-size:12px;
+      font-weight:700;
+      letter-spacing:.04em;
+      border:1px solid var(--accent);
+      background:var(--accent);
+      color:white;
+      transition:transform .2s ease,background .2s ease;
+    }
+
+    .nav-cta:hover,.button:hover {
+      transform:translateY(-2px);
+      background:var(--ink);
+      border-color:var(--ink);
+    }
+
+    .button.secondary {
+      background:transparent;
+      color:var(--ink);
+      border-color:color-mix(in srgb,var(--ink) 35%,transparent);
+    }
+
+    .button.secondary:hover {
+      background:var(--ink);
+      color:white;
+    }
+
+    .menu-toggle {
+      display:none;
+      background:transparent;
+      border:1px solid currentColor;
+      border-radius:50%;
+      width:44px;
+      height:44px;
+      font-size:19px;
+      color:var(--ink);
+    }
+
+    .eyebrow {
+      font-size:10px;
+      letter-spacing:.2em;
+      text-transform:uppercase;
+      font-weight:700;
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .eyebrow:before {
+      content:"";
+      width:24px;
+      height:1px;
+      background:currentColor;
+    }
+
+    .hero {
+      padding:70px 0 76px;
+      overflow:hidden;
+    }
+
+    .hero-grid {
+      display:grid;
+      grid-template-columns: .93fr 1.07fr;
+      gap:64px;
+      align-items:center;
+    }
+
+    .hero h1 {
+      font-family:var(--display);
+      font-size:clamp(44px,6vw,78px);
+      line-height:.98;
+      letter-spacing:-.055em;
+      font-weight:500;
+      margin:22px 0 22px;
+      max-width:650px;
+    }
+
+    .hero p {
+      font-size:17px;
+      line-height:1.7;
+      max-width:480px;
+      color:color-mix(in srgb,var(--ink) 76%,transparent);
+      margin:0 0 27px;
+    }
+
+    .actions {
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+    }
+
+    .hero-photo {
+      position:relative;
+      min-height:530px;
+      border-radius:var(--radius);
+      overflow:hidden;
+      background:var(--soft);
+    }
+
+    .hero-photo img {
+      width:100%;
+      height:100%;
+      min-height:530px;
+      object-fit:cover;
+    }
+
+    .photo-note {
+      position:absolute;
+      bottom:13px;
+      left:13px;
+      background:rgba(255,255,255,.9);
+      color:#333;
+      border-radius:99px;
+      padding:7px 12px;
+      font-size:9px;
+      letter-spacing:.02em;
+    }
+
+    .intro {
+      padding:80px 0;
+      display:grid;
+      grid-template-columns:.7fr 1.3fr;
+      gap:60px;
+      align-items:start;
+      border-top:1px solid color-mix(in srgb,var(--ink) 14%,transparent);
+    }
+
+    .intro h2,.section-head h2 {
+      font-family:var(--display);
+      font-size:clamp(34px,4vw,54px);
+      line-height:1.06;
+      letter-spacing:-.04em;
+      font-weight:500;
+      margin:15px 0;
+    }
+
+    .intro p {
+      font-size:18px;
+      line-height:1.8;
+      max-width:670px;
+      margin:8px 0;
+      color:color-mix(in srgb,var(--ink) 78%,transparent);
+    }
+
+    .proof {
+      display:inline-flex;
+      margin-top:20px;
+      padding:10px 15px;
+      border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);
+      border-radius:999px;
+      font-size:11px;
+      letter-spacing:.06em;
+      text-transform:uppercase;
+    }
+
+    .gallery {
+      padding:82px 0;
+      background:var(--soft);
+    }
+
+    .section-head {
+      display:flex;
+      justify-content:space-between;
+      align-items:end;
+      gap:30px;
+      margin-bottom:35px;
+    }
+
+    .section-head p {
+      max-width:340px;
+      font-size:14px;
+      color:color-mix(in srgb,var(--ink) 72%,transparent);
+      margin:0 0 7px;
+    }
+
+    .cards {
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:20px;
+    }
+
+    .product-card {
+      background:var(--paper);
+      border-radius:var(--radius);
+      overflow:hidden;
+      min-width:0;
+    }
+
+    .product-card figure {
+      margin:0;
+      height:300px;
+      position:relative;
+      overflow:hidden;
+      background:var(--soft);
+    }
+
+    .product-card img {
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      transition:transform .55s ease;
+    }
+
+    .product-card:hover img {
+      transform:scale(1.04);
+    }
+
+    .product-card figcaption {
+      position:absolute;
+      bottom:10px;
+      left:10px;
+      background:rgba(255,255,255,.91);
+      border-radius:20px;
+      padding:5px 9px;
+      font-size:9px;
+      color:#333;
+    }
+
+    .product-card .card-body {
+      padding:22px 22px 25px;
+    }
+
+    .product-card h3 {
+      font-family:var(--display);
+      font-weight:500;
+      font-size:25px;
+      line-height:1.15;
+      margin:0 0 8px;
+    }
+
+    .product-card p {
+      font-size:13px;
+      color:color-mix(in srgb,var(--ink) 75%,transparent);
+      margin:0;
+    }
+
+    .order {
+      padding:84px 0;
+    }
+
+    .order-box {
+      padding:54px 58px;
+      border-radius:calc(var(--radius) + 12px);
+      background:var(--accent);
+      color:white;
+      display:grid;
+      grid-template-columns:1fr auto;
+      gap:40px;
+      align-items:center;
+    }
+
+    .order-box h2 {
+      font-family:var(--display);
+      font-size:clamp(34px,4vw,52px);
+      font-weight:500;
+      line-height:1.04;
+      letter-spacing:-.04em;
+      margin:8px 0 13px;
+    }
+
+    .order-box p {
+      max-width:600px;
+      color:rgba(255,255,255,.82);
+      margin:0;
+    }
+
+    .order-box .button {
+      background:var(--paper);
+      color:var(--ink);
+      border-color:var(--paper);
+      white-space:nowrap;
+    }
+
+    .order-box .button:hover {
+      background:var(--ink);
+      color:white;
+      border-color:var(--ink);
+    }
+
+    footer {
+      padding:35px 0 28px;
+      border-top:1px solid color-mix(in srgb,var(--ink) 14%,transparent);
+    }
+
+    .footer-row {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:24px;
+    }
+
+    .footer-meta {
+      font-size:11px;
+      color:color-mix(in srgb,var(--ink) 68%,transparent);
+    }
+
+    .footer-links {
+      display:flex;
+      gap:18px;
+      flex-wrap:wrap;
+    }
+
+    .footer-links a {
+      font-size:11px;
+      text-decoration:none;
+    }
+
+    .footer-links a:hover {
+      text-decoration:underline;
+    }
+
+    .legal-note {
+      text-align:center;
+      font-size:9px;
+      color:color-mix(in srgb,var(--ink) 55%,transparent);
+      margin-top:23px;
+    }
+
+
+    @media(max-width:800px) {
+      .wrap {
+        width:min(100% - 32px,620px);
+      }
+
+      .nav {
+        min-height:72px;
+      }
+
+      .menu-toggle {
+        display:block;
+      }
+
+      .navlinks {
+        display:none;
+        position:absolute;
+        top:72px;
+        left:0;
+        right:0;
+        background:var(--paper);
+        padding:20px 22px 26px;
+        border-bottom:1px solid color-mix(in srgb,var(--ink) 14%,transparent);
+        flex-direction:column;
+        align-items:stretch;
+        gap:17px;
+      }
+
+      .navlinks.open {
+        display:flex;
+      }
+
+      .navlinks a {
+        font-size:15px;
+      }
+
+      .nav-cta {
+        display:none;
+      }
+
+      .hero {
+        padding:45px 0 55px;
+      }
+
+      .hero-grid {
+        grid-template-columns:1fr;
+        gap:32px;
+      }
+
+      .hero h1 {
+        font-size:clamp(42px,12vw,60px);
+        max-width:560px;
+      }
+
+      .hero p {
+        font-size:16px;
+      }
+
+      .hero-photo,.hero-photo img {
+        min-height:390px;
+        height:390px;
+      }
+
+      .intro {
+        padding:58px 0;
+        grid-template-columns:1fr;
+        gap:15px;
+      }
+
+      .intro p {
+        font-size:16px;
+      }
+
+      .gallery {
+        padding:60px 0;
+      }
+
+      .section-head {
+        align-items:start;
+        flex-direction:column;
+        gap:8px;
+      }
+
+      .cards {
+        grid-template-columns:1fr 1fr;
+        gap:13px;
+      }
+
+      .product-card figure {
+        height:230px;
+      }
+
+      .product-card .card-body {
+        padding:17px;
+      }
+
+      .product-card h3 {
+        font-size:22px;
+      }
+
+      .order {
+        padding:60px 0;
+      }
+
+      .order-box {
+        grid-template-columns:1fr;
+        padding:35px 28px;
+        gap:24px;
+      }
+
+      .order-box .button {
+        justify-self:start;
+      }
+
+      .footer-row {
+        align-items:flex-start;
+        flex-direction:column;
+        gap:14px;
+      }
+    }
+
+    @media(max-width:480px) {
+      .cards {
+        grid-template-columns:1fr;
+      }
+
+      .product-card figure {
+        height:280px;
+      }
+
+      .hero-photo,.hero-photo img {
+        min-height:330px;
+        height:330px;
+      }
+
+      .actions .button {
+        width:100%;
+      }
+
+      .order-box {
+        padding:31px 23px;
+      }
+    }
+
+    @media(max-width:800px) {
+      .hero h1 {
+        font-size:clamp(36px,10vw,48px);
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      html {
+        scroll-behavior:auto;
+      }
+
+      *,*::before,*::after {
+        animation-duration:.01ms!important;
+        animation-iteration-count:1!important;
+        transition-duration:.01ms!important;
+      }
+    }
+
+    :focus-visible {
+      outline:3px solid var(--accent2);
+      outline-offset:4px;
+    }
+
+    :root {
+      --paper:#fffaf6;
+      --ink:#573c48;
+      --accent:#b85d78;
+      --accent2:#e8b6a5;
+      --soft:#f8ece8;
+      --display:Georgia,'Times New Roman',serif;
+      --body:'Trebuchet MS',Arial,sans-serif;
+      --radius:26px;
+    }
+
+    .topline {
+      background:#b85d78;
+      color:#fffaf6;
+    }
+
+    .wordmark strong {
+      font-size:29px;
+      color:#b85d78;
+    }
+
+    .wordmark small {
+      color:#986074;
+    }
+
+    .hero {
+      background:radial-gradient(circle at 8% 8%,#f9e9e5 0 13%,transparent 13.2%),linear-gradient(130deg,#fffaf6 0%,#fffaf6 60%,#f8ece8 60%);
+    }
+
+    .hero-photo {
+      border-radius:28px 28px 110px 28px;
+      border:7px solid #f8ece8;
+      min-height:530px;
+    }
+
+    .hero-photo img {
+      min-height:530px;
+    }
+
+    .intro {
+      background:#f8ece8;
+      padding-inline:max(22px,calc((100% - 1160px)/2));
+      border:0;
+    }
+
+    .gallery {
+      background:#f9e9e5;
+    }
+
+    .product-card {
+      border:1px solid #f0d9dc;
+      box-shadow:0 8px 24px rgba(93,75,71,.06);
+    }
+
+    .order-box {
+      background:#b85d78;
+      border-radius:28px 28px 80px 28px;
+    }
+
+    .brand-logo {
+      width:82px;
+      height:82px;
+      object-fit:contain;
+      background:white;
+      border-radius:18px;
+      padding:5px;
+    }
+
+    .button,.nav-cta {
+      color:#fffaf6;
+    }
+
+    .button:hover,.nav-cta:hover {
+      background:#573c48;
+      color:#fff;
+      border-color:#573c48;
+    }
+
+    .donna-hero {
+      padding:50px 0 74px;
+      background:#fff;
+    }
+
+    .donna-hero-grid {
+      display:grid;
+      grid-template-columns:.8fr 1.2fr;
+      gap:55px;
+      align-items:center;
+    }
+
+    .donna-intro {
+      text-align:center;
+    }
+
+    .donna-intro .brand-large {
+      width:160px;
+      height:160px;
+      object-fit:contain;
+      margin:0 auto 25px;
+    }
+
+    .donna-intro h1 {
+      font:500 clamp(40px,5vw,64px)/1.02 Georgia,serif;
+      color:#573c48;
+    }
+
+    .donna-intro p {
+      color:#756561;
+      line-height:1.8;
+    }
+
+    .donna-shot {
+      height:530px;
+      position:relative;
+    }
+
+    .donna-shot img {
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      border-radius:30px 30px 120px 30px;
+    }
+
+    .donna-shot:after {
+      content:'SURPRESAS FEITAS COM AMOR';
+      position:absolute;
+      bottom:18px;
+      left:18px;
+      background:#fff;
+      color:#b85d78;
+      padding:10px 14px;
+      border-radius:99px;
+      font-size:9px;
+      letter-spacing:.14em;
+    }
+
+    .donna-order {
+      padding:68px 0;
+      background:#f8ece8;
+    }
+
+    .donna-order-grid {
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:20px;
+    }
+
+    .donna-order-card {
+      padding:34px;
+      background:white;
+      border-radius:24px;
+      display:flex;
+      flex-direction:column;
+      align-items:flex-start;
+      min-height:225px;
+    }
+
+    .donna-order-card h3 {
+      font:500 30px Georgia,serif;
+      margin:10px 0;
+    }
+
+    .donna-order-card p {
+      font-size:14px;
+      max-width:370px;
+      color:#6a5b57;
+    }
+
+    .donna-order-card .button {
+      margin-top:auto;
+    }
+
+    .donna-history {
+      padding:72px 0;
+      background:#f9e9e5;
+    }
+
+    .donna-history-grid {
+      display:grid;
+      grid-template-columns:.7fr 1.3fr;
+      gap:50px;
+      align-items:center;
+    }
+
+    .donna-history strong {
+      font:500 clamp(42px,6vw,70px) Georgia,serif;
+      color:#b85d78;
+    }
+
+    .donna-history p {
+      max-width:650px;
+      line-height:1.8;
+    }
+
+    @media(max-width:800px) {
+      .donna-hero-grid,.donna-order-grid,.donna-history-grid {
+        grid-template-columns:1fr;
+      }
+
+      .donna-shot {
+        height:390px;
+      }
+
+      .donna-intro .brand-large {
+        width:130px;
+        height:130px;
+      }
+    }
+
+    @media(max-width:480px) {
+      .donna-shot {
+        height:310px;
+      }
+
+      .donna-order-card {
+        padding:27px;
+      }
+    }
+
+
+    html.scroll-reveal-ready [data-reveal] {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: var(--reveal-delay, 0ms);
+    }
+
+    html.scroll-reveal-ready [data-reveal].is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html.scroll-reveal-ready [data-reveal] {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <div class="topline">Salvador · Bahia <span aria-hidden="true">·</span> CESTAS &amp; PRESENTES COM CARINHO</div>
+
+  <header>
+    <div class="wrap nav">
+      <a class="wordmark" href="#inicio" aria-label="Contém Amor, início"><strong>Contém Amor</strong><small>Cestas &amp; presentes · Salvador</small></a>
+
+      <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="main-nav">☰</button>
+
+      <nav id="main-nav" class="navlinks" aria-label="Navegação principal"><a href="#sobre">Nossa ideia</a><a href="#vitrine">Presentes</a><a href="#encomendas">Peça uma cesta</a><a href="https://www.instagram.com/contemamorssa/" target="_blank" rel="noopener">Instagram ↗</a></nav>
+
+      <a class="nav-cta" href="tel:+5571992668515">Ligue para pedir ↗</a>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="donna-hero" id="inicio">
+      <div class="wrap donna-hero-grid">
+        <div class="donna-intro">
+          
+
+          <div class="eyebrow" style="justify-content:center">Cestas afetivas · Salvador</div>
+
+          <h1>Um presente cheio de carinho.</h1>
+
+          <p>Cestas de café da manhã, tábuas de frios e presentes feitos para surpreender. Um jeito especial de dizer “lembrei de você”, em qualquer ocasião.</p>
+        </div>
+
+        <figure class="donna-shot"><img src="https://i0.wp.com/marinnaflores.com.br/wp-content/uploads/2023/06/Cesta-de-Cafe-da-Manha-Light-com-Flores-e-Frutas-.webp?fit=1200%2C1000&amp;ssl=1" alt="Cesta de café da manhã com flores, imagem ilustrativa" fetchpriority="high"></figure>
+      </div>
+    </section>
+
+    <section class="donna-order" id="encomendas">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Para cada momento, um carinho</div>
+
+            <h2>Vamos preparar uma surpresa?</h2>
+          </div>
+
+          <p>Conte para a gente a ocasião e quem você quer presentear. Consulte opções, personalização e entrega direto com a equipe.</p>
+        </div>
+
+        <div class="donna-order-grid">
+          <article class="donna-order-card">
+            <div class="eyebrow">Presentes especiais</div>
+
+            <h3>Cestas sob medida</h3>
+
+            <p>Escolha uma ocasião, conte o que gostaria de incluir e monte um presente com a sua cara.</p>
+
+            <a class="button" href="tel:+5571992668515">Ligar para consultar ↗</a>
+          </article>
+
+          <article class="donna-order-card">
+            <div class="eyebrow">Para empresas</div>
+
+            <h3>Cestas corporativas</h3>
+
+            <p>Presentes para clientes, equipes e datas especiais. Consulte propostas e opções para pedidos corporativos.</p>
+
+            <a class="button secondary" href="https://www.instagram.com/contemamorssa/" target="_blank" rel="noopener">Falar pelo Instagram ↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery" id="vitrine">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Presentes para celebrar</div>
+
+            <h2>Pequenos gestos, grandes sorrisos.</h2>
+          </div>
+
+          <p>Ideias para surpreender de manhã, reunir à mesa ou comemorar uma conquista. Consulte o perfil para ver as opções da temporada.</p>
+        </div>
+
+        <div class="cards">
+          <article class="product-card">
+            <figure>
+              <img src="https://cdn.awsli.com.br/2500x2500/1537/1537573/produto/111767936/492ebf1a17.jpg" alt="Cesta de café da manhã, imagem ilustrativa" loading="lazy" decoding="async">
+
+              <figcaption>Imagem ilustrativa</figcaption>
+            </figure>
+
+            <div class="card-body">
+              <h3>Café da manhã</h3>
+
+              <p>Uma cesta caprichada para começar o dia de alguém com afeto.</p>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <figure>
+              <img src="https://images.squarespace-cdn.com/content/v1/639a5253b1be866672aed4f3/4d5616bc-4902-4681-beb7-a46d368d9f55/istock-1413129629.jpeg?format=1500w" alt="Tábua de frios, imagem ilustrativa" loading="lazy" decoding="async">
+
+              <figcaption>Imagem ilustrativa</figcaption>
+            </figure>
+
+            <div class="card-body">
+              <h3>Tábuas de frios</h3>
+
+              <p>Para compartilhar bons momentos, celebrar ou montar uma noite especial.</p>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <figure>
+              <img src="https://cdn.awsli.com.br/2500x2500/601/601454/produto/129831380/whatsapp-image-2024-11-19-at-00-27-00-i4dxlxslgz.jpeg" alt="Presente para celebrar uma ocasião, imagem ilustrativa" loading="lazy" decoding="async">
+
+              <figcaption>Imagem ilustrativa</figcaption>
+            </figure>
+
+            <div class="card-body">
+              <h3>Ocasiões especiais</h3>
+
+              <p>Surpresas pensadas para aniversários, agradecimentos e encontros importantes.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="donna-history" id="sobre">
+      <div class="wrap donna-history-grid">
+        <strong>Desde<br>2020</strong>
+
+        <div>
+          <div class="eyebrow">Nosso jeito de presentear</div>
+
+          <h2>Um detalhe escolhido com o coração.</h2>
+
+          <p>A Contém Amor cria cestas de café da manhã, tábuas de frios e presentes afetivos em Salvador. Desde 2020, transforma ocasiões especiais em lembranças para compartilhar com quem importa.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="order" id="ocasioes">
+      <div class="wrap">
+        <div class="order-box">
+          <div>
+            <div class="eyebrow">Vamos conversar</div>
+
+            <h2>Seu carinho pode chegar até lá.</h2>
+
+            <p>Atendimento em Salvador para presentes, cestas e pedidos corporativos. Ligue para consultar disponibilidade e combinar os detalhes.</p>
+          </div>
+
+          <a class="button" href="tel:+5571992668515">Ligue (71) 99266-8515 ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-row">
+        <div class="footer-meta"><strong>Contém Amor</strong><br>Costa Azul · Salvador, BA</div>
+
+        <div class="footer-links"><a href="https://www.instagram.com/contemamorssa/" target="_blank" rel="noopener">Instagram ↗</a><a href="tel:+5571992668515">Ligar ↗</a><a href="#inicio">Voltar ao topo ↑</a></div>
+      </div>
+
+      <div class="legal-note">Fotos ilustrativas. Consulte o Instagram para conhecer os modelos e opções disponíveis.</div>
+    </div>
+  </footer>
+
+  <script>const toggle=document.querySelector('.menu-toggle');const nav=document.querySelector('#main-nav');toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Fechar menu':'Abrir menu');toggle.textContent=open?'×':'☰'});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Abrir menu');toggle.textContent='☰'}));</script>
+  <script>
+    (() => {
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduceMotion || !('IntersectionObserver' in window)) return;
+
+      const elements = document.querySelectorAll('h1, h2, h3, h4, h5, h6, p, img, button, .button, .nav-cta, .tile');
+      const groupCounts = new Map();
+      const baseDelay = (element) => {
+        if (element.matches('h1, h2, h3, h4, h5, h6')) return 0;
+        if (element.matches('p')) return 70;
+        if (element.matches('img')) return 130;
+        return 190;
+      };
+
+      elements.forEach((element) => {
+        const group = element.closest('section, header, footer, main') || document.body;
+        const index = groupCounts.get(group) || 0;
+        groupCounts.set(group, index + 1);
+        element.dataset.reveal = '';
+        element.style.setProperty('--reveal-delay', `${baseDelay(element) + Math.min(index * 35, 140)}ms`);
+      });
+
+      document.documentElement.classList.add('scroll-reveal-ready');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
+
+      elements.forEach((element) => observer.observe(element));
+    })();
+  </script>
+  </body>
+</html>
